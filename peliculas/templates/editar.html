@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Editar Película</h1>
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar Cambios</button>
+</form>
+<a href="{% url 'peliculas' %}">Cancelar</a>
+{% endblock %}
